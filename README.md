@@ -13,23 +13,16 @@ the right-click **Convert Format** menu)
 
 ## Why it exists
 
-**JSON-YAML-XML Converter** (JetBrains Marketplace id 20297), 10,062
-downloads, paid, vendor Syncro Soft -- rated 2.9/5, the lowest of any competitor I evaluated for this plugin. Real, verbatim reviewer
-complaints:
-
-- *"Not usable with IntelliJ 2024.2.1 (Ultimate Edition)"* / *"Not usable
-  with IntelliJ 2021.2.2"* -- recurring compatibility breaks.
-- *"Works okay, but has problems with UTF-8 characters"*
-- *"the tool is not able to convert BIG Files (> 1GB)"*
-- *"I was expecting that I can convert editor content without extra
-  dialog that asks me to enter two file paths... it was easier to open a
-  chrome tab with some online converter and copy-paste stuff there"*
+Converting between JSON, YAML and XML often ends with pasting the content
+into an online converter, which is a poor place for configuration that may
+contain internal hosts or credentials. This plugin converts the selection
+or the whole file in the editor, from the right-click menu.
 
 ## Why built this way
 
 - **No file-path dialog.** Conversion operates directly on the current
   selection, or the whole document if nothing is selected, and replaces
-  it in place -- the exact workflow the last complaint above asked for.
+  it in place, with no extra dialog.
 - **UTF-8 correct end to end.** Non-ASCII characters are never escaped to
   `\uXXXX`; JSON/YAML/XML parsers and writers all operate on Kotlin
   `String`/`Char` (UTF-16 code units backed by the platform's own
